@@ -1,0 +1,30 @@
+package org.example;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class LibraryFineServiceTest {
+    private final LibraryFineService service = new LibraryFineService();
+
+
+    @Test
+    void testMultaEstudianteRecibeDescuento() {
+        // Red: Se define el caso, Green: Se implementa, Refactor: Se valida
+        double resultado = service.calcularMultaFinal(10, 5.0, true);
+        assertEquals(25.0, resultado, 0.001);
+    }
+
+    @Test
+    void testMultaGeneralSinDescuento() {
+        double resultado = service.calcularMultaFinal(10, 5.0, false);
+        assertEquals(50.0, resultado, 0.001);
+    }
+
+    @Test
+    void testValoresNegativosLanzanError() {
+        assertThrows(IllegalArgumentException.class, () ->
+                service.calcularMultaFinal(-1, 5.0, false)
+        )
+        ;
+    }
+}
